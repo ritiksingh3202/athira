@@ -1,0 +1,10 @@
+# Blueprint hint: room state lives in process memory — use one instance unless you add Redis pub/sub.
+version: "1"
+services:
+  - type: web
+    name: athira-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    numInstances: 1
